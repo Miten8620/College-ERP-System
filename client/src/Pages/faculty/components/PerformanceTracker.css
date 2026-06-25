@@ -1,0 +1,223 @@
+.performance-wrapper {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.achievements-section {
+  padding: 30px;
+}
+
+.section-header {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.section-header h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1e293b;
+}
+
+.section-header p {
+  margin: 5px 0 0 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* Achievement Grid */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.achievement-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.achieve-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.level-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.level-badge.national {
+  background: #fef08a;
+  color: #854d0e;
+}
+.level-badge.state {
+  background: #e2e8f0;
+  color: #475569;
+}
+.level-badge.college {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.category-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.achievement-card h4 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.student-info {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0 0 15px 0;
+}
+
+.btn-view-proof-achieve {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #4f46e5;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 15px;
+  transition: 0.2s;
+}
+
+.btn-view-proof-achieve:hover {
+  background: #eef2ff;
+  border-color: #4f46e5;
+}
+
+.achieve-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-verify,
+.btn-reject {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: white;
+  transition: 0.2s;
+}
+.btn-verify {
+  background: #22c55e;
+}
+.btn-verify:hover {
+  background: #16a34a;
+}
+
+.btn-reject {
+  background: #ef4444;
+}
+.btn-reject:hover {
+  background: #dc2626;
+}
+
+/* HOD Warning */
+.not-hod-warning {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+}
+.warning-icon {
+  font-size: 3rem;
+  color: #ef4444;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+.no-data-text {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  color: #94a3b8;
+  font-style: italic;
+}
+/* =========================================
+   RESPONSIVE DESIGN (Mobile & Tablet)
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  .performance-wrapper {
+    padding: 10px;
+  }
+
+  .achievements-section {
+    padding: 20px 15px;
+  }
+
+  /* Force the grid into a single column on mobile */
+  .achievement-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .section-header h3 {
+    font-size: 1.2rem;
+  }
+
+  /* Stack the badges and category text neatly */
+  .achieve-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Make buttons larger and easier to tap on mobile */
+  .btn-view-proof-achieve {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  /* Stack the Verify and Reject buttons on very small screens */
+  @media screen and (max-width: 480px) {
+    .achieve-actions {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-verify,
+    .btn-reject {
+      width: 100%;
+      padding: 12px;
+    }
+  }
+}

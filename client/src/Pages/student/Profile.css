@@ -1,0 +1,211 @@
+/* Profile.css - Optimized for Tirth's ERP */
+.profile-tile-container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 Equal Tiles */
+  gap: 15px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.glass-morphic {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(26, 35, 126, 0.04);
+}
+
+/* Header Tile - Spans 2 columns for a balanced look */
+.main-profile-tile {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.avatar-circle {
+  width: 75px;
+  height: 75px;
+  background: #1a237e;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.profile-intro h1 {
+  font-size: 1.25rem;
+  color: #1a237e;
+  margin: 0;
+}
+.profile-intro p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 5px 0;
+}
+
+.status-badge {
+  font-size: 0.65rem;
+  background: #dcfce7;
+  color: #166534;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 800;
+}
+
+/* SPI Card - Navy background for importance */
+.stat-tile.navy-bg {
+  background: #1a237e;
+  border-radius: 16px;
+  padding: 20px;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tile-label-white {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.big-stat {
+  font-size: 2.2rem;
+  margin: 5px 0;
+  font-weight: 800;
+}
+.stat-sub {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.tile-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #1a237e;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(26, 35, 126, 0.08);
+  padding-bottom: 10px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.detail-value {
+  font-size: 0.85rem;
+  color: #1e293b;
+  font-weight: 600;
+}
+.profile-bio {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.address-text {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: right;
+  max-width: 150px;
+}
+
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.profile-tile-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Forces the slider to take the full top row */
+.profile-notice-banner {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+}
+/* ... [Keep your existing styles at the top] ... */
+
+/* UPDATED GRID LOGIC */
+.profile-tile-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Desktop: 3 Columns */
+  gap: 20px;
+  padding: 20px;
+}
+
+.main-profile-tile {
+  grid-column: span 2; /* Desktop: Spans 2 columns */
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* RESPONSIVE RECOVERY BLOCK */
+@media (max-width: 1024px) {
+  .profile-tile-container {
+    grid-template-columns: repeat(2, 1fr); /* Tablet: 2 Columns */
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-tile-container {
+    grid-template-columns: 1fr; /* Mobile: 1 Column */
+    padding: 15px;
+  }
+
+  .main-profile-tile {
+    grid-column: span 1; /* Reset span for mobile */
+    flex-direction: column; /* Stack avatar and text */
+    text-align: center;
+    gap: 15px;
+  }
+
+  .avatar-circle {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  .profile-intro h1 {
+    font-size: 1.1rem;
+  }
+
+  .stat-tile.navy-bg {
+    padding: 30px 20px; /* More height for the SPI card on mobile */
+  }
+}

@@ -1,0 +1,107 @@
+.modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.modern-table tr {
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.modern-table td {
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+.pdf-view-btn {
+  color: #ef4444;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grade-btn {
+  background: #1e293b;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.grade-btn:hover {
+  background: #6366f1;
+}
+/* ... [Keep your original table styles] ... */
+
+.student-info-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.enroll-subtext {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.marks-badge .graded {
+  color: #166534;
+  font-weight: 700;
+}
+.marks-badge .not-graded {
+  color: #94a3b8;
+}
+
+/* RESPONSIVE RECOVERY */
+@media (max-width: 768px) {
+  .submissions-panel {
+    padding: 10px;
+  }
+
+  .sub-header-modern h2 {
+    font-size: 1.1rem;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .modern-table td,
+  .modern-table th {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+
+  .student-info-cell {
+    gap: 8px;
+  }
+
+  .user-icon {
+    font-size: 1rem;
+  }
+
+  .pdf-view-btn {
+    background: #fee2e2;
+    padding: 8px;
+    border-radius: 6px;
+  }
+
+  .grade-btn {
+    padding: 8px;
+  }
+
+  .table-responsive-wrapper {
+    border-radius: 12px;
+    overflow-x: hidden; /* We've optimized columns to fit */
+  }
+}

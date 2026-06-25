@@ -1,0 +1,102 @@
+/* --- 1. PRO FORM LAYOUT --- */
+.event-poster-internal {
+  width: 100%;
+}
+
+.pro-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-grid-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+/* --- 2. SLEEK INPUT REFINEMENT --- */
+.form-group-sleek {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group-sleek label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #94a3b8; /* Muted slate for clean look */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 5px;
+}
+
+.form-group-sleek input,
+.form-group-sleek textarea {
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  outline: none;
+  color: #1e293b;
+}
+
+.form-group-sleek input:focus,
+.form-group-sleek textarea:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* --- 3. SUBMIT ACTION --- */
+.form-action-pro {
+  margin-top: 10px;
+}
+
+.pro-submit-btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.15);
+}
+
+.pro-submit-btn:hover {
+  background: #3730a3;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(79, 70, 229, 0.25);
+}
+
+.pro-submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* --- 4. RESPONSIVE RECOVERY --- */
+@media (max-width: 850px) {
+  .form-grid-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pro-submit-btn {
+    padding: 16px;
+    font-size: 1rem;
+  }
+}

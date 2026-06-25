@@ -1,0 +1,464 @@
+/* --- GLOBAL FACULTY DASHBOARD --- */
+.dashboard-container {
+  display: flex;
+  min-height: 100dvh; /* 👈 Dynamic height for mobile */
+  width: 100vw;
+  background: #f0f9ff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Morphic Blobs - EXACTLY AS YOU HAD THEM */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+}
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: #6366f1;
+  top: -100px;
+  left: -100px;
+  opacity: 0.3;
+}
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: #ec4899;
+  bottom: -100px;
+  right: -100px;
+  opacity: 0.2;
+}
+
+/* --- GLASS SIDEBAR --- */
+.glass-sidebar {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 10px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+.glass-sidebar.collapsed {
+  width: 80px;
+}
+.glass-sidebar.collapsed span {
+  display: none;
+}
+.side-nav {
+  margin-top: 10px;
+  flex-grow: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  gap: 15px;
+  color: #1e293b;
+  text-decoration: none;
+  border-radius: 12px;
+  margin-bottom: 5px;
+  transition: 0.3s;
+  cursor: pointer;
+  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.6);
+  color: #4f46e5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.nav-icon {
+  font-size: 1.3rem;
+  min-width: 25px;
+}
+
+/* --- 👈 NEW TOPNAV DROPDOWN LOGIC --- */
+.glass-topnav {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 1100;
+}
+
+.user-header-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar-wrapper {
+  position: relative;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  background: transparent; /* Navy/White as you wanted */
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-menu-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 180px;
+  background: transparent;
+  backdrop-filter: blur(20px);
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  z-index: 9999;
+  animation: popIn 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.menu-item.logout-link {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* --- 3. FACULTY COMPONENTS (Restored Original) --- */
+.feature-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.faculty-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.faculty-table th {
+  text-align: left;
+  padding: 15px;
+  color: #475569;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+}
+.faculty-table td {
+  padding: 15px;
+  color: #1e293b;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.present-btn {
+  background: rgba(34, 197, 94, 0.1);
+  color: #166534;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.present-btn:hover {
+  background: #22c55e;
+  color: white;
+}
+.absent-btn {
+  background: rgba(239, 68, 68, 0.1);
+  color: #991b1b;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.absent-btn:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* --- 4. SPLIT LAYOUT (Restored Original) --- */
+.split-layout-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+.history-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: 0.3s ease;
+}
+.history-item-row:hover {
+  transform: translateX(8px);
+  border-color: #4f46e5;
+}
+
+/* --- UPDATED PREMIUM MENU TOGGLE --- */
+.menu-toggle {
+  background: rgba(255, 255, 255, 0.5); /* Glass Background */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px; /* Smooth rounded corners */
+  cursor: pointer;
+  color: #4f46e5; /* Your theme Indigo color */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 0; /* Remove default padding */
+  outline: none;
+}
+
+.menu-toggle:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+.menu-toggle:active {
+  transform: scale(0.92); /* Click feedback */
+}
+
+/* --- UPDATED MENU ITEMS --- */
+.menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  transition: 0.2s ease;
+}
+
+.menu-item:hover {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+}
+
+.menu-item.logout-link {
+  color: #ef4444;
+  margin-top: 5px;
+  border-top: 1px solid #f1f5f9;
+  border-radius: 0 0 8px 8px;
+}
+
+.menu-item.logout-link:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+}
+
+.menu-divider {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  margin: 10px 0;
+}
+/* --- 1. PREMIUM HISTORY ITEM --- */
+.premium-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: #ffffff;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.premium-history-item:hover {
+  transform: translateX(8px); /* Subtle slide effect */
+  border-color: #4f46e5; /* Soft red border on card hover */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.history-item-title {
+  display: block;
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.history-item-date {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- 2. 🛑 THE CRIMSON RED DELETE BUTTON --- */
+.btn-delete-premium {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: #ef4444; /* VIBRANT SOLID RED */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  /* Red-tinted shadow for depth */
+}
+
+.btn-delete-premium:hover {
+  background: #dc2626; /* Darker Red on hover */
+}
+
+.btn-delete-premium:active {
+  transform: scale(0.9);
+}
+
+/* --- 3. EMPTY STATE --- */
+.no-events-placeholder {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+  font-weight: 600;
+  font-style: italic;
+  border: 2px dashed #e2e8f0;
+  border-radius: 16px;
+}
+/* ... [KEEP ALL YOUR ORIGINAL RESPONSIVE MEDIA QUERIES BELOW] ... */
+
+@media (max-width: 992px) {
+  /* This ensures the main area is clickable behind the sidebar */
+  .sidebar-active .dashboard-main::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    z-index: 10;
+  }
+}
+
+/* Ensure the toggle stays on top in mobile view */
+@media (max-width: 992px) {
+  .menu-toggle {
+    position: relative;
+    z-index: 3000 !important; /* Higher than sidebar */
+    background: #ffffff; /* Solid white for better visibility on mobile */
+  }
+
+  .menu-toggle:hover {
+    background: #4f46e5;
+  }
+}
+
+/* --- 5. RESPONSIVE RECOVERY --- */
+.dashboard-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+  overflow-x: hidden;
+}
+.dashboard-content {
+  padding: 30px;
+  overflow-y: auto;
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .split-layout-container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .faculty-table {
+    min-width: 600px;
+  }
+  .faculty-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .glass-sidebar {
+    position: fixed;
+    left: -100%;
+    height: 100%;
+    width: 280px !important;
+  }
+  .glass-sidebar.open {
+    left: 0;
+  }
+  .dashboard-main {
+    width: 100vw;
+  }
+  .welcome-text {
+    display: none;
+  }
+  .dashboard-content {
+    padding: 15px;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

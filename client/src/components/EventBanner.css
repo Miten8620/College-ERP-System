@@ -1,0 +1,219 @@
+/* --- 1. HORIZONTAL TICKER (Kept Original) --- */
+.event-banner-container {
+  display: flex;
+  width: 100%;
+  height: 45px;
+  background: linear-gradient(90deg, #1a237e 0%, #283593 100%);
+  color: #ffffff;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.banner-label {
+  background-color: #5c6bc0;
+  color: #ffffff;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  z-index: 10;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+.banner-content {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll-left 25s linear infinite;
+}
+
+.banner-link {
+  text-decoration: none;
+  color: #e8eaf6;
+  padding: 0 40px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- 2. THE LOCKED GLASS WRAPPER --- */
+.event-sider-wrapper {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+
+  /* 👈 THE SCROLLER FIX: These 3 lines lock the background */
+  height: calc(100vh - 120px); /* Adjust 120px to match your header height */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sider-title {
+  margin-bottom: 20px;
+  color: #1e293b;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border-bottom: 2px solid #4f46e5;
+  padding-bottom: 8px;
+  width: fit-content;
+  flex-shrink: 0; /* Title never moves */
+}
+
+/* --- 3. THE INTERNAL SCROLL CONTAINER --- */
+.event-scroll-container {
+  /* 👈 THE HINT: Internal scroll while outer remains glass */
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Custom Scrollbar */
+.event-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+.event-scroll-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* --- 4. THE CARD (Direction Switch) --- */
+.event-item-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  border-left: 6px solid #4f46e5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  /* 👈 DESKTOP: Wide side-by-side layout */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  transition: 0.3s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.event-item-card:hover {
+  transform: translateX(8px);
+}
+
+.event-details-area {
+  flex: 1; /* Pushes button to the far right on desktop */
+}
+
+.event-card-title {
+  margin: 0 0 5px 0;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.event-card-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.event-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  display: flex;
+  gap: 15px;
+  font-weight: 600;
+}
+
+.register-btn {
+  background: #4f46e5;
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.register-btn:hover {
+  background: #4338ca;
+  transform: scale(1.03);
+}
+
+/* --- 5. 📱 THE "ALL-MOBILE" RESPONSIVE FIX --- */
+
+@media (max-width: 850px) {
+  .event-sider-wrapper {
+    /* 👈 This kills the white gap on mobile */
+    height: 100dvh;
+    border-radius: 0;
+    padding: 20px;
+    margin: 0;
+  }
+
+  .event-item-card {
+    /* 👈 This prevents squashing on small frames */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .register-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+  }
+
+  .event-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Smallest frames (iPhone SE / etc) */
+@media (max-width: 480px) {
+  .event-card-title {
+    font-size: 1.1rem;
+  }
+  .event-card-desc {
+    font-size: 0.85rem;
+  }
+  .sider-title {
+    font-size: 1.2rem;
+  }
+}

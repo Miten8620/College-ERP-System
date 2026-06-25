@@ -1,0 +1,309 @@
+/* --- 1. THE MAIN WRAPPER --- */
+.setup-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+/* --- 2. THE MAIN CARD --- */
+.split-wizard-container {
+  display: flex;
+  width: 100%;
+  max-width: 1100px; /* Fluid width up to 1100px */
+  min-height: 650px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* --- 3. THE SIDEBAR --- */
+.wizard-sidebar {
+  width: 320px;
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  flex-shrink: 0; /* Prevents sidebar from squishing */
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.sidebar-logo {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.sidebar-header h3 {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+/* --- 4. THE STEPS --- */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  opacity: 0.6;
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-item.active {
+  opacity: 1;
+  transform: translateX(10px);
+}
+
+.step-item.completed {
+  opacity: 0.9;
+}
+
+.step-icon-box {
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.active .step-icon-box {
+  background: white;
+  color: #1e40af;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.completed .step-icon-box {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.step-text p {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.step-text span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* --- 5. FORM CONTENT --- */
+.wizard-main-content {
+  flex: 1;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* Allow form to scroll on small heights */
+}
+
+.form-header h2 {
+  font-size: 2rem;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  color: #64748b;
+  margin-bottom: 40px;
+}
+
+/* --- 6. INPUTS --- */
+.input-group-modern {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group-modern label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.input-group-modern input,
+.input-group-modern select,
+.input-group-modern textarea {
+  padding: 14px 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: 0.3s;
+  background: #f8fafc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input-group-modern input:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* --- 7. FOOTER BUTTONS --- */
+.form-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 30px;
+  border-top: 1px solid #f1f5f9;
+  gap: 15px;
+}
+
+.btn-back {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-next,
+.btn-submit {
+  background: #1e40af;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.3);
+  transition: 0.3s;
+}
+
+/* --- 📱 RESPONSIVE BREAKPOINTS --- */
+
+/* TABLET LANDSCAPE (992px) */
+@media (max-width: 992px) {
+  .wizard-sidebar {
+    width: 280px;
+    padding: 30px 20px;
+  }
+  .wizard-main-content {
+    padding: 40px;
+  }
+}
+
+/* TABLET PORTRAIT / MOBILE LARGE (768px) */
+@media (max-width: 768px) {
+  .setup-page-wrapper {
+    padding: 10px;
+  }
+
+  .split-wizard-container {
+    flex-direction: column;
+    min-height: auto;
+    border-radius: 20px;
+  }
+
+  .wizard-sidebar {
+    width: 100%;
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .sidebar-header {
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+
+  .steps-list {
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 10px;
+  }
+
+  .step-item {
+    gap: 0;
+  }
+
+  .step-item.active {
+    transform: none; /* Disable horizontal shift on mobile */
+  }
+
+  .step-text {
+    display: none; /* Only show icons on mobile steps */
+  }
+
+  .wizard-main-content {
+    padding: 30px 20px;
+  }
+
+  .form-header h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .form-header p {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr; /* Stack inputs on mobile */
+    gap: 0;
+  }
+}
+
+/* SMALL MOBILE (480px) */
+@media (max-width: 480px) {
+  .form-footer {
+    flex-direction: column-reverse; /* Stack buttons vertically */
+  }
+
+  .btn-next,
+  .btn-submit,
+  .btn-back {
+    width: 100%;
+  }
+
+  .step-icon-box {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}

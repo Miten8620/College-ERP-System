@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap");
+
+.faculty-page-content-wrapper {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  width: 100%;
+}
+
+/* --- 1. PRO FORM LAYOUT --- */
+.pro-assignment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 15px;
+}
+
+/* --- 2. ACTIVE ASSIGNMENTS LIST REFINEMENT --- */
+.action-area-asgn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.pro-view-btn {
+  background: #4f46e5;
+  color: white !important;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
+}
+
+.pro-view-btn:hover {
+  background: #3730a3;
+  transform: scale(1.05);
+}
+
+.live-pill {
+  font-size: 0.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* --- 3. INPUT REFINEMENT --- */
+.file-input-pro {
+  background: #f8fafc !important;
+  padding: 8px !important;
+  border: 2px dashed #e2e8f0 !important;
+}
+
+.sync-text {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* --- 4. RESPONSIVE RECOVERY --- */
+@media (max-width: 1100px) {
+  .split-layout-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid-row {
+    grid-template-columns: 1fr;
+  }
+
+  .history-item-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .action-area-asgn {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pro-view-btn {
+    padding: 10px 15px;
+    font-size: 0.85rem;
+  }
+}
+
+.empty-state-small {
+  text-align: center;
+  padding: 30px;
+  color: #94a3b8;
+  font-weight: 600;
+}

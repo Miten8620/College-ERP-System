@@ -1,0 +1,123 @@
+/* --- UPLOAD CONTAINER --- */
+.upload-container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.upload-header {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 15px;
+}
+.upload-header h3 {
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.upload-header p {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.upload-form-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.modern-field,
+.modern-textarea {
+  padding: 12px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.modern-field:focus {
+  border-color: #4f46e5;
+  background: white;
+}
+
+/* FILE UPLOAD ZONE */
+.file-upload-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  background: #f1f5f9;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.file-upload-zone:hover {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+.pdf-upload-icon {
+  font-size: 2rem;
+  color: #ef4444;
+  margin-bottom: 10px;
+}
+
+.file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.publish-btn {
+  background: #4f46e5;
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.publish-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* MOBILE RECOVERY BLOCK */
+@media (max-width: 768px) {
+  .upload-container {
+    padding: 20px;
+  }
+
+  .upload-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .publish-btn {
+    padding: 16px; /* Larger hit area */
+    font-size: 1rem;
+  }
+
+  .file-upload-zone {
+    padding: 30px 15px; /* More vertical space for thumbs */
+  }
+}

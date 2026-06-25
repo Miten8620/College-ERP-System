@@ -1,0 +1,186 @@
+/* --- 1. CONTAINER SYNC --- */
+.attendance-analytics-container {
+  width: 100%;
+}
+
+.attendance-summary-badge {
+  background: #6366f11a;
+  color: #6366f1;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* --- 2. THE STEADY GRID --- */
+.pie-analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.chart-section-steady {
+  background: #f8fafc;
+  border-radius: 20px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- 3. LEGEND STYLING --- */
+.legend-section-steady {
+  display: flex;
+  flex-direction: column;
+}
+
+.legend-title-steady {
+  font-size: 1rem;
+  color: #64748b;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.legend-list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.legend-item-steady {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.legend-item-steady:hover {
+  border-color: #4f46e5;
+  transform: translateX(5px);
+}
+
+.legend-color-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-text-row {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subject-name-text {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.subject-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-percent {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.pill-percent.good {
+  background: #dcfce7;
+  color: #15803d;
+}
+.pill-percent.low {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.pill-count {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.footer-note {
+  margin-top: 20px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-style: italic;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 15px;
+}
+
+/* --- 4. NOTICE CARD (INSIDE STEADY CARD) --- */
+.official-notice-inner {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.warning-icon-large {
+  font-size: 3.5rem;
+  color: #ef4444;
+  margin-bottom: 15px;
+  animation: pulse-red 2s infinite;
+}
+
+.main-warning {
+  font-size: 1.2rem;
+  color: #1e293b;
+  max-width: 500px;
+  margin: 15px auto;
+}
+
+.btn-refresh-steady {
+  margin-top: 30px;
+  background: #1e293b;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* --- 5. RESPONSIVE --- */
+@media (max-width: 992px) {
+  .pie-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+  .chart-section-steady {
+    order: -1;
+  }
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

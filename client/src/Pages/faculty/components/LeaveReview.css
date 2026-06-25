@@ -1,0 +1,347 @@
+/* --- 1. LAYOUT ENGINE --- */
+.leave-review-wrapper {
+  padding: 10px;
+  height: calc(100vh - 160px); /* Keeps it within view without body scroll */
+}
+
+.leave-split-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  height: 100%;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* --- 2. LEFT PANEL STYLES --- */
+.panel-header-sleek {
+  padding: 25px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-icon-primary {
+  font-size: 1.6rem;
+  color: #4f46e5;
+}
+.panel-header-sleek h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+.panel-header-sleek p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.leave-scroll-area {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.leave-mini-card {
+  padding: 15px 20px;
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.leave-mini-card:hover {
+  transform: translateX(5px);
+  border-color: #e2e8f0;
+}
+
+.active-leave {
+  background: #eef2ff;
+  border-color: #4f46e5;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1);
+}
+
+.student-name-tag {
+  display: block;
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 0.9rem;
+}
+.reason-snippet {
+  font-size: 0.75rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  display: block;
+}
+
+/* --- 3. RIGHT PANEL STYLES --- */
+.review-workspace {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.review-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+}
+
+.detail-item label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.detail-item p {
+  margin: 0;
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 1rem;
+}
+.date-sep {
+  margin: 0 10px;
+  color: #cbd5e1;
+}
+
+.reason-text-box {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 16px;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border: 1px solid #f1f5f9;
+}
+
+.remarks-area textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  font-family: inherit;
+  outline: none;
+  transition: 0.3s;
+}
+
+.remarks-area textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.05);
+}
+
+/* --- 4. BUTTONS --- */
+.review-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn-approve-steady {
+  flex: 2;
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 8px 15px rgba(34, 197, 94, 0.2);
+}
+
+.btn-reject-premium {
+  flex: 1;
+  background: #ef4444; /* THE PREMIUM RED */
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 8px 15px rgba(239, 68, 68, 0.2);
+}
+
+.btn-approve-steady:hover,
+.btn-reject-premium:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+
+/* --- 5. PLACEHOLDER --- */
+.selection-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+}
+
+.pulse-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+  opacity: 0.4;
+}
+
+/* --- ATTACHMENT REVIEW STYLES --- */
+.attachment-review-box {
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  padding: 15px 20px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.file-preview-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.file-icon {
+  font-size: 1.2rem;
+  color: #64748b;
+}
+
+.btn-view-proof {
+  background: white;
+  color: #4f46e5;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+
+.btn-view-proof:hover {
+  background: #4f46e5;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.no-attachment-box {
+  background: #fff1f2;
+  color: #e11d48;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-style: italic;
+  border: 1px solid #fecdd3;
+}
+
+.attachment-indicator-dot {
+  font-size: 0.7rem;
+  background: #dcfce7;
+  color: #166534;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 800;
+  margin-top: 5px;
+  display: inline-block;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --- 6. MOBILE FIX --- */
+@media (max-width: 1024px) {
+  .leave-split-layout {
+    grid-template-columns: 1fr;
+  }
+  .leave-review-wrapper {
+    height: auto;
+  }
+  .leave-panel-left {
+    height: 400px;
+  }
+}
+/* --- RESPONSIVE LOGIC FOR 375px to 850px --- */
+
+@media (max-width: 850px) {
+  /* This makes the details container flexible */
+  .review-workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* This allows the middle part to scroll if it's too long */
+  .workspace-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+  }
+
+  /* This forces the buttons to stay at the very bottom */
+  .review-actions {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 15px;
+    border-top: 1px solid #eee;
+    z-index: 10;
+  }
+}

@@ -1,0 +1,442 @@
+/* --- 1. GLOBAL DASHBOARD CONTAINER --- */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #f0f9ff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Morphic Blobs - VITAL */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+}
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: #6366f1;
+  top: -100px;
+  left: -100px;
+  opacity: 0.3;
+}
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: #ec4899;
+  bottom: -100px;
+  right: -100px;
+  opacity: 0.2;
+}
+
+/* --- 2. GLASS SIDEBAR --- */
+.glass-sidebar {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 10px;
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+.glass-sidebar.collapsed {
+  width: 80px;
+}
+.glass-sidebar.collapsed span {
+  display: none;
+}
+
+.side-nav {
+  margin-top: 10px;
+  flex-grow: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  gap: 15px;
+  color: #1e293b;
+  text-decoration: none;
+  border-radius: 12px;
+  margin-bottom: 5px;
+  transition: 0.3s;
+  cursor: pointer;
+  background: transparent;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.6);
+  color: #4f46e5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.nav-icon {
+  font-size: 1.3rem;
+  min-width: 25px;
+}
+
+/* --- 3. TOPNAV & AVATAR POPUP --- */
+.glass-topnav {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1100;
+}
+
+.user-header-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.welcome-text {
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.avatar-wrapper {
+  position: relative;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  background: #4f46e5;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+  transition: 0.3s;
+}
+
+.profile-menu-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 200px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  border: 1px solid #f1f5f9;
+  z-index: 9999;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.menu-title-header {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 5px 0 5px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.menu-divider {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 8px 0;
+}
+
+.edit-link {
+  color: #475569;
+}
+.edit-link:hover {
+  background: #f8fafc;
+  color: #4f46e5;
+}
+
+.logout-link {
+  color: #ef4444;
+}
+.logout-link:hover {
+  background: #fff1f2;
+}
+
+/* --- REMOVE THE "STICK" (BORDER) FROM EVENTS BUTTON --- */
+.sidebar-btn {
+  outline: none; /* Removes the browser's default black outline */
+  border: none; /* Ensures no default border is shown */
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit; /* Ensures text matches other links */
+}
+
+.sidebar-btn:focus {
+  outline: none; /* Double protection against the black border */
+}
+
+/* Ensure the button matches the hover state of NavLinks */
+.sidebar-btn:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #4f46e5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 4. ATTENDANCE SVG & MARQUEE (Restored) --- */
+.percent-circle {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+.percent-circle svg {
+  width: 150px;
+  height: 150px;
+  transform: rotate(-90deg);
+}
+.percent-circle svg circle {
+  fill: none;
+  stroke-width: 10;
+  stroke: #dbeafe;
+  stroke-linecap: round;
+  transform: translate(5px, 5px);
+}
+.percent-circle svg circle:nth-child(2) {
+  stroke: #1a237e;
+  stroke-dasharray: 440;
+  transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  background: rgba(26, 35, 126, 0.05);
+  padding: 12px 0;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 600;
+  color: #1a237e;
+  animation: scrollText 15s linear infinite;
+}
+
+/* --- UPDATED PREMIUM MENU TOGGLE --- */
+.menu-toggle {
+  background: rgba(255, 255, 255, 0.5); /* Glass Background */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px; /* Smooth rounded corners */
+  cursor: pointer;
+  color: #4f46e5; /* Your theme Indigo color */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 0; /* Remove default padding */
+  outline: none;
+}
+
+.menu-toggle:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+.menu-toggle:active {
+  transform: scale(0.92); /* Click feedback */
+}
+
+/* Ensure the toggle stays on top in mobile view */
+@media (max-width: 992px) {
+  .menu-toggle {
+    position: relative;
+    z-index: 3000 !important; /* Higher than sidebar */
+    background: #ffffff; /* Solid white for better visibility on mobile */
+  }
+
+  .menu-toggle:hover {
+    background: #4f46e5;
+  }
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- 5. MODAL STYLES (Restored) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+.glass-modal {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+/* Ensure the content area allows the Event Banner to expand */
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.event-portal-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- NEW MENU ITEM STYLES --- */
+
+.menu-item.edit-link {
+  color: #4b5563; /* Subtle gray/blue for neutral action */
+  transition: 0.2s;
+  margin-bottom: 5px;
+}
+
+.menu-item.edit-link:hover {
+  background: #f1f5f9;
+  color: #4f46e5; /* Turns Indigo on hover */
+}
+
+.menu-item.logout-link {
+  color: #ef4444; /* Keep logout Red */
+}
+
+.menu-item.logout-link:hover {
+  background: #fff1f2;
+}
+
+/* Ensure the Dashboard NavLink highlights properly */
+.nav-item.active {
+  background: rgba(79, 70, 229, 0.1); /* Indigo tint */
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Fix for pop-in animation to be smoother */
+.animate-pop-in {
+  animation: popIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- 6. RESPONSIVE FIXES --- */
+.dashboard-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+  overflow: hidden;
+}
+.dashboard-content {
+  padding: 30px;
+  overflow-y: auto;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 992px) {
+  .glass-sidebar {
+    position: fixed;
+    left: -100%;
+    height: 100%;
+    width: 280px !important;
+  }
+  .glass-sidebar.open {
+    left: 0;
+  }
+  .dashboard-main {
+    width: 100vw;
+  }
+  .welcome-text {
+    display: none;
+  }
+  .dashboard-content {
+    padding: 15px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

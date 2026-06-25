@@ -1,0 +1,278 @@
+/* --- 1. GLOBAL PULL-UP --- */
+.faculty-audit-wrapper {
+  width: 100%;
+}
+
+.pending-count-badge {
+  background: #4f46e51a;
+  color: #4f46e5;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* --- 2. STEADY HEADER (Sync) --- */
+.faculty-internal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 15px;
+}
+
+.faculty-header-left h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.faculty-header-left p {
+  margin: 4px 0 0 0;
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* --- 3. TIGHT CONTROLS --- */
+.audit-controls-row {
+  margin-bottom: 15px;
+}
+
+.search-box-modern {
+  background: #f8fafc;
+  padding: 10px 15px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 300px;
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+
+.search-box-modern:focus-within {
+  background: white;
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+}
+
+.search-box-modern input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.search-icon {
+  color: #94a3b8;
+}
+
+/* --- 4. AUDIT TABLE STYLING --- */
+.audit-table-margin {
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.audit-table th {
+  background: #f8fafc;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #475569;
+  font-weight: 800;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.audit-table td {
+  padding: 15px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.audit-row:hover {
+  background-color: #fbfdff;
+}
+
+/* --- 5. STUDENT INFO REFINEMENT --- */
+.td-student {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mini-avatar {
+  width: 36px;
+  height: 36px;
+  background: #4f46e5;
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.st-name {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.st-id {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 600;
+}
+
+.st-dept {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 0.85rem;
+  margin: 0;
+}
+.st-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 600;
+}
+
+.st-email {
+  font-size: 0.85rem;
+  color: #1e293b;
+  margin: 0;
+  font-weight: 600;
+}
+.st-phone {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 700;
+}
+
+/* --- 6. ACTION BUTTONS --- */
+.action-group {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn-approve-chip,
+.btn-reject-chip {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.btn-approve-chip {
+  background: #dcfce7;
+  color: #15803d;
+}
+.btn-reject-chip {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-approve-chip:hover {
+  background: #15803d;
+  color: white;
+}
+.btn-reject-chip:hover {
+  background: #b91c1c;
+  color: white;
+}
+
+/* --- 7. MOBILE RESPONSIVE (TRANSFORMATION) --- */
+@media (max-width: 992px) {
+  .faculty-internal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .search-box-modern {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .audit-table thead {
+    display: none;
+  }
+  .audit-table tr {
+    display: block;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: white;
+  }
+  .audit-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    border-bottom: 1px solid #f8fafc;
+    padding: 10px 5px;
+  }
+  .audit-table td::before {
+    content: attr(data-label);
+    font-weight: 800;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+  .action-group {
+    width: 100%;
+    flex-direction: column;
+  }
+  .btn-approve-chip,
+  .btn-reject-chip {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+  .td-student {
+    flex-direction: row-reverse;
+  } /* Aligns avatar to the right of label on mobile */
+}
+
+.empty-audit-state {
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+  font-weight: 600;
+}
